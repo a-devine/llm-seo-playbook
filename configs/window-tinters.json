@@ -1,0 +1,44 @@
+{
+  "_extends": "base.json",
+
+  "PAGE_TITLE": "LLM SEO Playbook for Window Tinters — Rank in AI Search",
+  "META_DESCRIPTION": "The complete LLM SEO playbook for window tinting businesses. Get found in ChatGPT and AI search when customers are looking for tint shops.",
+  "META_KEYWORDS": "window tinting SEO, LLM SEO tint shop, AI search window tint, local SEO window tinting",
+  "OG_TITLE": "LLM SEO Playbook for Window Tinters",
+  "OG_DESCRIPTION": "7-step system to get your tint shop cited inside ChatGPT, Perplexity, and Google AI. Own your local market.",
+  "OG_IMAGE_URL": "https://yourdomain.com/og/window-tinters.png",
+  "CANONICAL_URL": "https://yourdomain.com/playbook/window-tinters",
+  "SITE_NAME": "LLM SEO Playbook",
+
+  "SIDEBAR_EYEBROW": "Tint Shop SEO",
+  "SIDEBAR_TITLE": "Get Found in AI Search",
+
+  "VERTICAL_NAME": "window tinting business",
+
+  "COLOR_BG": "#09090c",
+  "COLOR_SURFACE": "#121216",
+  "COLOR_SURFACE2": "#1a1a20",
+  "COLOR_BORDER": "#26262e",
+  "COLOR_BORDER_BRIGHT": "#34343e",
+  "COLOR_TEXT": "#e4e4f0",
+  "COLOR_TEXT_MUTED": "#72727e",
+  "COLOR_TEXT_DIM": "#44444e",
+  "COLOR_ACCENT": "#8080f8",
+  "COLOR_ACCENT_DIM": "#5050c0",
+  "COLOR_ACCENT_BG": "rgba(128,128,248,0.08)",
+
+  "STAT_1_NUM": "5%",
+  "STAT_1_LABEL": "Of tinters have AI SEO",
+  "STAT_2_NUM": "90d",
+  "STAT_2_LABEL": "To first AI citations",
+  "STAT_3_NUM": "Now",
+  "STAT_3_LABEL": "First mover advantage",
+
+  "ENTITY_TARGET_CUSTOMER": "vehicle owners looking for window tinting services",
+  "ENTITY_CUSTOMER_EXAMPLE": "\"car owners in [city] wanting heat rejection\" or \"truck owners needing UV protection\"",
+
+  "QUERY_UNAWARE": "\"why is my car so hot inside in summer\"",
+  "QUERY_PROBLEM": "\"what does window tint percentage mean\"",
+  "QUERY_SOLUTION": "\"best window tint shops in [city] for ceramic tint\"",
+  "QUERY_BRANDED": "\"[Shop name] window tint prices\""
+}

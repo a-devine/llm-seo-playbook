@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Primary -->
+<title>{{PAGE_TITLE}}</title>
+<meta name="description" content="{{META_DESCRIPTION}}">
+<meta name="author" content="{{AUTHOR_NAME}}">
+<meta name="keywords" content="{{META_KEYWORDS}}">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{OG_DESCRIPTION}}">
+<meta property="og:url" content="{{CANONICAL_URL}}">
+<meta property="og:image" content="{{OG_IMAGE_URL}}">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{OG_TITLE}}">
+<meta name="twitter:description" content="{{OG_DESCRIPTION}}">
+<meta name="twitter:image" content="{{OG_IMAGE_URL}}">
+<meta name="twitter:creator" content="{{TWITTER_HANDLE}}">
+
+<!-- Canonical -->
+<link rel="canonical" href="{{CANONICAL_URL}}">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: {{COLOR_BG}};
+    --surface: {{COLOR_SURFACE}};
+    --surface2: {{COLOR_SURFACE2}};
+    --border: {{COLOR_BORDER}};
+    --border-bright: {{COLOR_BORDER_BRIGHT}};
+    --text: {{COLOR_TEXT}};
+    --text-muted: {{COLOR_TEXT_MUTED}};
+    --text-dim: {{COLOR_TEXT_DIM}};
+    --accent: {{COLOR_ACCENT}};
+    --accent-dim: {{COLOR_ACCENT_DIM}};
+    --accent-bg: {{COLOR_ACCENT_BG}};
+    --amber: #f0b860;
+    --amber-bg: rgba(240,184,96,0.08);
+    --red: #f06060;
+    --teal: #60d0c8;
+    --teal-bg: rgba(96,208,200,0.08);
+    --mono: 'DM Mono', monospace;
+    --serif: 'Instrument Serif', serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.6; }
+
+  .shell { display: flex; height: 100vh; overflow: hidden; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .sidebar-header {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-logo {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .sidebar-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .progress-bar-wrap {
+    margin-top: 14px;
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  .progress-label {
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+  }
+
+  .nav-section { padding: 12px 0; border-bottom: 1px solid var(--border); }
+
+  .nav-section-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 0 20px 8px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 20px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border-left: 2px solid transparent;
+  }
+
+  .nav-item:hover { background: var(--surface2); }
+
+  .nav-item.active {
+    background: var(--accent-bg);
+    border-left-color: var(--accent);
+  }
+
+  .nav-item.done .nav-num { background: var(--accent); color: #0c0c0c; }
+
+  .nav-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 1px solid var(--border-bright);
+    font-family: var(--mono);
+    font-size: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+
+  .nav-item.active .nav-num {
+    background: var(--accent);
+    color: #0c0c0c;
+    border-color: var(--accent);
+  }
+
+  .nav-text { font-size: 13px; color: var(--text-muted); line-height: 1.3; }
+  .nav-item.active .nav-text { color: var(--text); }
+
+  /* MAIN */
+  .main { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+
+  .step-container {
+    max-width: 740px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 48px 40px 80px;
+    animation: fadeUp 0.3s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .step-heading {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-style: italic;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .step-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    max-width: 580px;
+    line-height: 1.7;
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 28px 0;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+
+  .card-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .card-body { font-size: 13.5px; color: var(--text-muted); line-height: 1.65; }
+
+  .card.accent-card {
+    background: var(--accent-bg);
+    border-color: rgba(200,240,96,0.2);
+  }
+
+  .card.amber-card {
+    background: var(--amber-bg);
+    border-color: rgba(240,184,96,0.2);
+  }
+
+  .card.teal-card {
+    background: var(--teal-bg);
+    border-color: rgba(96,208,200,0.2);
+  }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  .checklist li:last-child { border-bottom: none; }
+
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--border-bright);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    background: var(--surface2);
+  }
+
+  .checklist li.checked .check-box {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .check-icon { display: none; }
+  .checklist li.checked .check-icon { display: block; }
+
+  .check-text { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
+  .checklist li.checked .check-text { color: var(--text-dim); text-decoration: line-through; }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: #0a0a0a;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 18px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.7;
+    color: #b0a898;
+    overflow-x: auto;
+    margin: 12px 0;
+    white-space: pre;
+  }
+
+  .code-block .hl { color: var(--accent); }
+  .code-block .hl-amber { color: var(--amber); }
+  .code-block .hl-teal { color: var(--teal); }
+  .code-block .comment { color: var(--text-dim); }
+
+  /* TABLE */
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 16px 0;
+  }
+
+  table.data-table th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  table.data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  table.data-table tr:last-child td { border-bottom: none; }
+  table.data-table tr:hover td { background: var(--surface); }
+
+  .badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+  }
+
+  .badge-green { background: rgba(200,240,96,0.15); color: var(--accent); }
+  .badge-amber { background: rgba(240,184,96,0.15); color: var(--amber); }
+  .badge-red { background: rgba(240,96,96,0.15); color: var(--red); }
+  .badge-teal { background: rgba(96,208,200,0.15); color: var(--teal); }
+
+  /* DIAGRAM */
+  .diagram {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    margin: 16px 0;
+  }
+
+  .diagram-node {
+    background: var(--surface2);
+    border: 1px solid var(--border-bright);
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 13px;
+    text-align: center;
+    display: inline-block;
+  }
+
+  .diagram-node.pillar {
+    background: var(--accent-bg);
+    border-color: rgba(200,240,96,0.3);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .tree { font-family: var(--mono); font-size: 12px; color: #b0a898; line-height: 1.8; }
+  .tree .branch { color: var(--text-dim); }
+  .tree .pillar-line { color: var(--accent); }
+  .tree .spoke-line { color: var(--text-muted); }
+  .tree .note { color: var(--text-dim); font-size: 11px; }
+
+  /* NAV BUTTONS */
+  .step-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: var(--sans);
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid var(--border-bright);
+    background: var(--surface);
+    color: var(--text-muted);
+  }
+
+  .btn:hover { background: var(--surface2); color: var(--text); }
+
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0c0c0c;
+    font-weight: 500;
+  }
+
+  .btn.primary:hover { background: #d4f070; }
+  .btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  .step-counter {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+    margin-top: 24px;
+  }
+
+  h3.sub-heading {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 10px;
+    margin-top: 24px;
+  }
+
+  p.body { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 12px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border-bright);
+    color: var(--text-muted);
+    background: var(--surface2);
+  }
+
+  /* TIMELINE */
+  .timeline { margin: 16px 0; }
+  .tl-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 4px;
+  }
+  .tl-week {
+    width: 80px;
+    flex-shrink: 0;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    padding-top: 12px;
+    text-align: right;
+    letter-spacing: 0.05em;
+  }
+  .tl-track {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .tl-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--border-bright);
+    background: var(--surface2);
+    flex-shrink: 0;
+    margin-top: 12px;
+    transition: all 0.2s;
+  }
+  .tl-item.done .tl-dot { background: var(--accent); border-color: var(--accent); }
+  .tl-line { width: 1px; flex: 1; background: var(--border); min-height: 8px; }
+  .tl-content {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+  }
+  .tl-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .tl-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+
+  .insight-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .insight-row:last-child { border-bottom: none; }
+  .insight-bullet {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .intro-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 24px 0; }
+  .stat-cell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-style: italic;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-family: var(--mono); font-size: 10px; color: var(--text-dim); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar scrollbar-hide">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">{{SIDEBAR_EYEBROW}}</div>
+      <div class="sidebar-title">{{SIDEBAR_TITLE}}</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+      </div>
+      <div class="progress-label" id="progressLabel">Step 1 of 7</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Foundation</div>
+      <div class="nav-item active" data-step="0" onclick="goTo(0)">
+        <div class="nav-num">1</div>
+        <div class="nav-text">The Two Mechanisms</div>
+      </div>
+      <div class="nav-item" data-step="1" onclick="goTo(1)">
+        <div class="nav-num">2</div>
+        <div class="nav-text">Entity Clarity Audit</div>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Architecture</div>
+      <div class="nav-item" data-step="2" onclick="goTo(2)">
+        <div class="nav-num">3</div>
+        <div class="nav-text">Internal Linking System</div>
+      </div>
+      <div class="nav-item" data-step="3" onclick="goTo(3)">
+        <div class="nav-num">4</div>
+        <div class="nav-text">Non-Branded Domination</div>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Optimization</div>
+      <div class="nav-item" data-step="4" onclick="goTo(4)">
+        <div class="nav-num">5</div>
+        <div class="nav-text">LLM Citation Layer</div>
+      </div>
+      <div class="nav-item" data-step="5" onclick="goTo(5)">
+        <div class="nav-num">6</div>
+        <div class="nav-text">Topical Authority</div>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Execution</div>
+      <div class="nav-item" data-step="6" onclick="goTo(6)">
+        <div class="nav-num">7</div>
+        <div class="nav-text">90-Day Execution Plan</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main" id="mainArea">
+    <div class="step-container" id="stepContainer"></div>
+  </main>
+
+</div>
+
+<script>
+const steps = [
+
+// STEP 0
+{
+  eyebrow: "Step 01 — Foundation",
+  heading: "The Two Mechanisms",
+  sub: "Before touching a single page, you need to understand how LLMs actually surface your {{VERTICAL_NAME}} business. There are two completely different systems at play — and most people only know about one.",
+  render: () => `
+    <div class="intro-stats">
+      <div class="stat-cell">
+        <div class="stat-num">{{STAT_1_NUM}}</div>
+        <div class="stat-label">{{STAT_1_LABEL}}</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">{{STAT_2_NUM}}</div>
+        <div class="stat-label">{{STAT_2_LABEL}}</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">{{STAT_3_NUM}}</div>
+        <div class="stat-label">{{STAT_3_LABEL}}</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card teal-card">
+        <div class="card-label">Mechanism 01</div>
+        <div class="card-title" style="color:var(--teal)">Weight-Based Citation</div>
+        <div class="card-body">The model was trained on your content. It "knows" your brand the way it knows Wikipedia. Slow to influence, but permanent. You can't directly control this — you build toward it over 12–24 months.</div>
+      </div>
+      <div class="card accent-card">
+        <div class="card-label">Mechanism 02</div>
+        <div class="card-title" style="color:var(--accent)">RAG-Based Citation</div>
+        <div class="card-body">Tools like Perplexity, ChatGPT Browse, and Claude with web search retrieve live content and cite it in real time. This is fast — 60–90 day feedback loop. This is your primary lever.</div>
+      </div>
+    </div>
+
+    <div class="section-label">Why this distinction matters</div>
+    <div class="card">
+      <div class="card-body">
+        Most "LLM SEO" guides conflate these two systems and give you vague advice like "write good content." The distinction changes your entire strategy:<br><br>
+        <strong style="color:var(--text)">For RAG:</strong> Structure, recency, and authority signals. Your content must be retrievable, clearly formatted, and earn citations from high-DR sources.<br><br>
+        <strong style="color:var(--text)">For weight:</strong> Volume + topical depth over time. The model needs to have seen your brand cited across hundreds of documents to embed it as an authoritative entity.
+      </div>
+    </div>
+
+    <div class="section-label">Which tools use which mechanism</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Mechanism</th>
+          <th>Your Leverage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>ChatGPT (no browse)</td><td>Weight only</td><td class="badge badge-amber">Low / slow</td></tr>
+        <tr><td>ChatGPT (Browse mode)</td><td>RAG + weight</td><td class="badge badge-green">High</td></tr>
+        <tr><td>Perplexity</td><td>RAG-first</td><td class="badge badge-green">High</td></tr>
+        <tr><td>Claude (web search)</td><td>RAG + weight</td><td class="badge badge-green">High</td></tr>
+        <tr><td>Google AI Overview</td><td>RAG-first</td><td class="badge badge-green">High</td></tr>
+        <tr><td>Bing Copilot</td><td>RAG-first</td><td class="badge badge-green">High</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card amber-card" style="margin-top:20px">
+      <div class="card-label">The core insight</div>
+      <div class="card-body" style="color:var(--amber)">Optimize for RAG first. RAG wins you citations in 90 days AND feeds the weight mechanism over time. It's the only compounding play.</div>
+    </div>
+  `
+},
+
+// STEP 1
+{
+  eyebrow: "Step 02 — Foundation",
+  heading: "Entity Clarity Audit",
+  sub: "LLMs can't cite what they can't define. Your brand needs to be described in language a language model can cleanly embed and retrieve. This is the fastest 1-hour win in this entire playbook.",
+  render: () => `
+    <div class="card accent-card">
+      <div class="card-label">The entity test</div>
+      <div class="card-body">Ask any LLM: <em style="color:var(--text)">"What is [YourBrand]?"</em> If it hallucinates, says "I'm not familiar with it," or gives a muddled answer — your entity definition is broken or missing. That's step one.</div>
+    </div>
+
+    <div class="section-label">Your entity definition template</div>
+    <div class="card">
+      <div class="card-label">Write this paragraph — put it on your homepage, About page, and pillar pages</div>
+      <div class="code-block"><span class="hl">[Brand]</span> is a <span class="hl-teal">[category]</span> that helps <span class="hl-amber">{{ENTITY_TARGET_CUSTOMER}}</span>
+<span class="comment">// e.g. {{ENTITY_CUSTOMER_EXAMPLE}}</span>
+do <span class="hl-teal">[specific outcome]</span> without <span class="hl-amber">[core friction]</span>.
+<span class="comment">// The "without" clause is critical — it's your differentiation signal</span>
+
+Unlike <span class="hl">[closest alternative]</span>, [Brand] <span class="hl-teal">[key differentiator]</span>.
+<span class="comment">// One competitor mention is fine. Don't list five.</span></div>
+      <div class="card-body" style="margin-top:8px">Write this in 3–4 sentences. It should read like the first paragraph of a Wikipedia article. No marketing language — no "best-in-class" or "revolutionary."</div>
+    </div>
+
+    <div class="section-label">Entity audit checklist</div>
+    <ul class="checklist" id="entityChecklist">
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">Homepage has a clean entity definition paragraph in plain language (no hype)</div>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">About page explicitly names the category you belong to</div>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">FAQ schema on homepage with "What is [Brand]?" as the first question</div>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">Your entity description is consistent across homepage, About, LinkedIn, Crunchbase, G2/Capterra</div>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">Your pillar pages each have an entity definition relevant to that topic cluster</div>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">No contradictory brand descriptions exist across your own pages</div>
+      </li>
+    </ul>
+
+    <div class="section-label" style="margin-top:24px">Where consistency breaks (and kills citations)</div>
+    <div class="two-col">
+      <div class="card" style="border-color:rgba(240,96,96,0.2); background:rgba(240,96,96,0.05)">
+        <div class="card-label" style="color:var(--red)">Inconsistent = ignored</div>
+        <div class="card-body">"AI-powered analytics platform" on homepage, "business intelligence tool" on About, "data insights company" on LinkedIn. LLMs see contradictions as low confidence and deprioritize citations.</div>
+      </div>
+      <div class="card accent-card">
+        <div class="card-label">Consistent = cited</div>
+        <div class="card-body">Same category, same target customer, same differentiator. Across every page and external profile. The model builds a confident representation of your entity and uses it.</div>
+      </div>
+    </div>
+  `
+},
+
+// STEP 2
+{
+  eyebrow: "Step 03 — Architecture",
+  heading: "The Internal Linking System",
+  sub: "This isn't about PageRank. It's about semantic graph density — making it structurally obvious that your site owns a topic end-to-end. LLMs retrieve topically dense sites with more confidence.",
+  render: () => `
+    <div class="section-label">The hub-and-spoke model</div>
+    <div class="diagram">
+      <div class="tree">
+<span class="pillar-line">[ Pillar Page ] — "The Complete Guide to [Core Topic]"</span>
+<span class="branch">   │</span>
+<span class="branch">   ├──</span> <span class="spoke-line">How to do [topic] for [use case A]</span>
+<span class="branch">   ├──</span> <span class="spoke-line">[Topic] vs [Alternative]: Full Comparison</span>
+<span class="branch">   ├──</span> <span class="spoke-line">Best [tools] for [topic]</span>
+<span class="branch">   ├──</span> <span class="spoke-line">Common mistakes when doing [topic]</span>
+<span class="branch">   ├──</span> <span class="spoke-line">[Topic] for beginners</span>
+<span class="branch">   ├──</span> <span class="spoke-line">Advanced [topic] strategies</span>
+<span class="branch">   └──</span> <span class="spoke-line">[Topic] case study / results</span>
+<span class="note">
+   ↑ every spoke links back to pillar
+   ↑ pillar links to every spoke
+   ↑ spokes cross-link where relevant</span></div>
+    </div>
+
+    <div class="section-label">Linking rules</div>
+    <ul class="checklist" id="linkingChecklist">
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">Every page links to at least one pillar using a consistent anchor text variation</div>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">Pillar pages link to 8–15 spokes minimum before going live</div>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">No orphan pages — every published page has at least 2 inbound internal links</div>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">Anchor text varies semantically — not just "click here" or the exact page title every time</div>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">Related spokes cross-link to each other (not just up to pillar)</div>
+      </li>
+    </ul>
+
+    <div class="section-label" style="margin-top:24px">Why this works for RAG specifically</div>
+    <div class="card">
+      <div class="card-body">
+        When a RAG system retrieves a page, it also scans visible outbound links to assess topical coverage. A page that links to 8 well-structured related pages signals domain ownership of the topic. A standalone page with no internal links signals a thin site.
+        <br><br>
+        The semantic graph you build also helps weight-based embedding — the model has seen your content cited in multiple contexts, reinforcing the entity relationship.
+      </div>
+    </div>
+
+    <div class="section-label">Anchor text framework</div>
+    <table class="data-table">
+      <thead><tr><th>Type</th><th>Example</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td>Exact match</td><td>"customer retention software"</td><td>Sparingly — 20% of links</td></tr>
+        <tr><td>Partial match</td><td>"retention tools for SaaS"</td><td>Primary — 40% of links</td></tr>
+        <tr><td>Semantic variation</td><td>"how to reduce churn"</td><td>Primary — 30% of links</td></tr>
+        <tr><td>Brand anchor</td><td>"[Brand]'s guide to retention"</td><td>10% of links</td></tr>
+      </tbody>
+    </table>
+  `
+},
+
+// STEP 3
+{
+  eyebrow: "Step 04 — Architecture",
+  heading: "Non-Branded Domination",
+  sub: "By the time someone searches your brand name, you've already lost the awareness game. This strategy captures buyers when they don't know you exist — at the problem stage, not the solution stage.",
+  render: () => `
+    <div class="section-label">The four stages of buyer awareness</div>
+    <table class="data-table">
+      <thead><tr><th>Stage</th><th>Query type</th><th>Example</th><th>Your content goal</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-red">Unaware</span></td>
+          <td>Problem-first</td>
+          <td>{{QUERY_UNAWARE}}</td>
+          <td>Diagnose the problem</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-amber">Problem-aware</span></td>
+          <td>Category-first</td>
+          <td>{{QUERY_PROBLEM}}</td>
+          <td>Define the category</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-teal">Solution-aware</span></td>
+          <td>Comparison</td>
+          <td>{{QUERY_SOLUTION}}</td>
+          <td>Win the comparison</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-green">Product-aware</span></td>
+          <td>Branded</td>
+          <td>{{QUERY_BRANDED}}</td>
+          <td>Convert</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card amber-card" style="margin-top:4px">
+      <div class="card-label">The mistake</div>
+      <div class="card-body" style="color:var(--amber)">Most brands publish 90% of content at stages 3–4. Non-branded domination means flipping that: 80% of content targets stages 1–2, capturing buyers before competitors even enter the frame.</div>
+    </div>
+
+    <div class="section-label" style="margin-top:24px">The four content types LLMs cite most</div>
+
+    <div class="card" style="margin-bottom:10px">
+      <div class="card-label">Type 01 — Definition pages</div>
+      <div class="card-title">"What is [term]" — written with Wikipedia precision</div>
+      <div class="card-body">Clear taxonomy, no marketing language, factual first paragraph. LLMs cite these heavily because clean definitions reduce hallucination risk. The first paragraph must stand alone as a complete answer.</div>
+    </div>
+
+    <div class="card" style="margin-bottom:10px">
+      <div class="card-label">Type 02 — Comparison pages</div>
+      <div class="card-title">"[X] vs [Y]" — genuinely objective</div>
+      <div class="card-body">LLMs cite comparison content because comparison questions are among the most common user queries. Objectivity is required — hit pieces get lower citation scores because models can detect sentiment asymmetry.</div>
+    </div>
+
+    <div class="card" style="margin-bottom:10px">
+      <div class="card-label">Type 03 — Data/stat pages</div>
+      <div class="card-title">Original research, surveys, aggregated stats</div>
+      <div class="card-body">When a user asks an LLM for a statistic, the model needs a citable source. If you own the stat, you get the citation. Even small proprietary datasets (customer survey n=200) outperform zero data.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Type 04 — Listicles with editorial depth</div>
+      <div class="card-title">"Best [X] for [specific use case]"</div>
+      <div class="card-body">LLMs synthesize these lists constantly. Appearing in 6 of 10 top-ranking listicles in your category starts to appear in LLM outputs by osmosis. Write these yourself AND appear on others'.</div>
+    </div>
+
+    <div class="section-label" style="margin-top:24px">Content ratio target</div>
+    <div class="diagram">
+      <div style="display:flex; gap:4px; height:32px; border-radius:4px; overflow:hidden; margin-bottom:12px">
+        <div style="flex:0.8; background:rgba(240,96,96,0.4); display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;color:var(--red)">Unaware</div>
+        <div style="flex:2; background:rgba(240,184,96,0.4); display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;color:var(--amber)">Problem-aware</div>
+        <div style="flex:1.5; background:rgba(96,208,200,0.4); display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;color:var(--teal)">Solution-aware</div>
+        <div style="flex:0.7; background:rgba(200,240,96,0.4); display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;color:var(--accent)">Branded</div>
+      </div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--text-muted);display:flex;gap:4px">
+        <span style="flex:0.8;text-align:center">10%</span>
+        <span style="flex:2;text-align:center">40%</span>
+        <span style="flex:1.5;text-align:center">30%</span>
+        <span style="flex:0.7;text-align:center">20%</span>
+      </div>
+    </div>
+  `
+},
+
+// STEP 4
+{
+  eyebrow: "Step 05 — Optimization",
+  heading: "The LLM Citation Layer",
+  sub: "Content quality gets you in the door. This layer is what gets you cited instead of your equally good competitor. It's structural, not creative — and most sites skip it entirely.",
+  render: () => `
+    <div class="section-label">The direct-answer format</div>
+    <div class="card">
+      <div class="card-body">LLMs retrieve chunks, not full pages. A retrieval chunk is typically 300–600 words. Structure every page so the first chunk of any section can stand alone as a complete answer.</div>
+    </div>
+    <div class="code-block"><span class="hl">## [H2: Question phrased as a direct question]</span>
+
+<span class="hl-teal">[2–3 sentence direct answer — fully self-contained, no assumed context]</span>
+<span class="comment">↑ This is the citation-ready chunk. Everything below is expansion.</span>
+
+<span class="comment">Expanded explanation here...</span>
+Supporting evidence...
+Edge cases and nuance...
+</div>
+
+    <div class="section-label" style="margin-top:24px">Schema markup that actually matters</div>
+    <div class="code-block"><span class="comment">// FAQ Schema — highest-impact for LLM citations</span>
+{
+  <span class="hl">"@type"</span>: <span class="hl-amber">"FAQPage"</span>,
+  <span class="hl">"mainEntity"</span>: [{
+    <span class="hl">"@type"</span>: <span class="hl-amber">"Question"</span>,
+    <span class="hl">"name"</span>: <span class="hl-teal">"What is [YourBrand]?"</span>,
+    <span class="hl">"acceptedAnswer"</span>: {
+      <span class="hl">"@type"</span>: <span class="hl-amber">"Answer"</span>,
+      <span class="hl">"text"</span>: <span class="hl-teal">"[Your clean entity definition]"</span>
+    }
+  }]
+}
+
+<span class="comment">// Article Schema — boosts recency signals for RAG</span>
+{
+  <span class="hl">"@type"</span>: <span class="hl-amber">"Article"</span>,
+  <span class="hl">"dateModified"</span>: <span class="hl-teal">"[ISO date — update every 90 days]"</span>,
+  <span class="hl">"author"</span>: { <span class="hl">"@type"</span>: <span class="hl-amber">"Person"</span>, <span class="hl">"name"</span>: <span class="hl-teal">"[Named expert]"</span> }
+}</div>
+
+    <div class="section-label" style="margin-top:24px">Citation optimization checklist</div>
+    <ul class="checklist" id="citationChecklist">
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">Every page section opens with a 2–3 sentence direct answer before expanding</div>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">FAQ schema implemented on homepage with entity definition question first</div>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">Article schema with dateModified on all blog/guide content</div>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">Content is rendered server-side or with SSG — no JS-gated content LLM crawlers can't see</div>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">H2 headers are phrased as questions where semantically appropriate</div>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">At least one original data point or statistic per pillar page with clear attribution</div>
+      </li>
+    </ul>
+
+    <div class="section-label" style="margin-top:24px">What actively removes you from citations</div>
+    <div style="padding: 4px 0">
+      <div class="insight-row">
+        <div class="insight-bullet">✕</div>
+        <div><strong style="color:var(--text)">Paywalled content.</strong> If the retriever can't access it, you don't exist in that query.</div>
+      </div>
+      <div class="insight-row">
+        <div class="insight-bullet">✕</div>
+        <div><strong style="color:var(--text)">Contradictory info across your own pages.</strong> LLMs pattern-match inconsistency as unreliable and deprioritize the source.</div>
+      </div>
+      <div class="insight-row">
+        <div class="insight-bullet">✕</div>
+        <div><strong style="color:var(--text)">JS-rendered content.</strong> Many LLM crawlers don't execute JavaScript. If your content requires JS to render, it may not be indexed at all.</div>
+      </div>
+      <div class="insight-row">
+        <div class="insight-bullet">✕</div>
+        <div><strong style="color:var(--text)">Generic AI-generated content at scale.</strong> Perplexity and Google are getting better at detecting content farms. Thin topical coverage gets filtered before retrieval.</div>
+      </div>
+    </div>
+  `
+},
+
+// STEP 5
+{
+  eyebrow: "Step 06 — Optimization",
+  heading: "Topical Authority",
+  sub: "Publishing 100 thin posts is the old playbook and it actively hurts you now. Topical authority is about semantic coverage — owning a topic so completely that the model interpolates your brand even on queries you don't have a page for.",
+  render: () => `
+    <div class="card accent-card">
+      <div class="card-label">The authority threshold</div>
+      <div class="card-body" style="color:var(--accent)">Once you have 3+ fully-built topical clusters, LLMs start citing your domain on queries you don't have a specific page for. The model is interpolating from your coverage density. That's the tipping point.</div>
+    </div>
+
+    <div class="section-label" style="margin-top:20px">The topic coverage map</div>
+    <div class="card">
+      <div class="card-label">Map every node before writing a single page</div>
+      <div class="tree" style="line-height:1.9">
+<span class="pillar-line">[Core Topic]</span>
+<span class="branch">├──</span> <span class="spoke-line">Fundamentals (what it is, how it works)</span>
+<span class="branch">├──</span> <span class="spoke-line">Mechanism (the why behind it)</span>
+<span class="branch">├──</span> <span class="spoke-line">When to use it</span>
+<span class="branch">├──</span> <span class="spoke-line">When NOT to use it  <span class="comment">← most brands skip this. Don't.</span></span>
+<span class="branch">├──</span> <span class="spoke-line">Step-by-step implementation</span>
+<span class="branch">├──</span> <span class="spoke-line">Common mistakes and failure modes</span>
+<span class="branch">├──</span> <span class="spoke-line">Advanced techniques</span>
+<span class="branch">├──</span> <span class="spoke-line">Tools / software comparison</span>
+<span class="branch">├──</span> <span class="spoke-line">Case studies / real examples</span>
+<span class="branch">└──</span> <span class="spoke-line">Future trends / where it's going</span></div>
+    </div>
+
+    <div class="section-label" style="margin-top:20px">Depth vs volume: the right tradeoff</div>
+    <div class="two-col">
+      <div class="card" style="border-color:rgba(240,96,96,0.2); background:rgba(240,96,96,0.04)">
+        <div class="card-label" style="color:var(--red)">Wrong: Quantity play</div>
+        <div class="card-body">50 posts, each 800 words, covering peripheral topics. High volume, shallow depth. Gets filtered as thin content. Zero tipping point effect.</div>
+      </div>
+      <div class="card accent-card">
+        <div class="card-label">Right: Coverage play</div>
+        <div class="card-body">10 posts, each 2,000+ words, covering every node of one topic. Complete semantic graph. Reaches authority threshold. Triggers interpolation.</div>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top:20px">Publication sequence that compounds fastest</div>
+    <ul class="checklist" id="authorityChecklist">
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">Publish pillar page first, even if spokes don't exist yet — include placeholder links to signal future coverage</div>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">Publish 2–3 spokes per week, linking back to pillar immediately upon publishing</div>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">Once cluster hits 6+ pages: acquire 2–3 external backlinks to the pillar (HARO, guest posts, PR)</div>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">Update pillar with "Last reviewed: [date]" every 90 days — recency signals matter for RAG retrieval priority</div>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"><svg class="check-icon" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="check-text">Build second cluster before first cluster is "finished" — parallel clusters compound faster</div>
+      </li>
+    </ul>
+  `
+},
+
+// STEP 6
+{
+  eyebrow: "Step 07 — Execution",
+  heading: "The 90-Day Plan",
+  sub: "The traffic curve is flat for 60 days, then it bends. That's not a bug — it's how semantic authority accumulates. This is the exact sequence to execute.",
+  render: () => `
+    <div class="card amber-card" style="margin-bottom:24px">
+      <div class="card-label">What to expect</div>
+      <div class="card-body" style="color:var(--amber)">Weeks 1–6 feel like nothing is happening. Weeks 7–10 you see the first RAG citations appear. Week 12+ the curve bends. Don't optimize prematurely — let the cluster mature.</div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item" id="tl0">
+        <div class="tl-week">Wk 1–2</div>
+        <div class="tl-track"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content" onclick="toggleTL('tl0')">
+          <div class="tl-title">Entity cleanup sprint</div>
+          <div class="tl-desc">Write and deploy entity definition on homepage, About, and all pillar pages. Add FAQ schema. Audit external profiles (LinkedIn, G2, Crunchbase, Product Hunt) for consistency. Fix all contradictions.</div>
+        </div>
+      </div>
+
+      <div class="tl-item" id="tl1">
+        <div class="tl-week">Wk 3–6</div>
+        <div class="tl-track"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content" onclick="toggleTL('tl1')">
+          <div class="tl-title">First topical cluster — highest-intent topic</div>
+          <div class="tl-desc">Publish pillar + 6 spokes on your most commercially important topic. Prioritize the topic where you can win the "What is X" definition page. Add Article schema with dateModified to all new pages.</div>
+        </div>
+      </div>
+
+      <div class="tl-item" id="tl2">
+        <div class="tl-week">Wk 7–10</div>
+        <div class="tl-track"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content" onclick="toggleTL('tl2')">
+          <div class="tl-title">Second cluster — problem/unaware buyers</div>
+          <div class="tl-desc">Build your problem-aware cluster: "Why does X happen," "Signs you need X," "How to know if X is right for you." These capture the 40% of your addressable market that doesn't know the category exists yet.</div>
+        </div>
+      </div>
+
+      <div class="tl-item" id="tl3">
+        <div class="tl-week">Wk 11–12</div>
+        <div class="tl-track"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content" onclick="toggleTL('tl3')">
+          <div class="tl-title">External link acquisition + recency refresh</div>
+          <div class="tl-desc">Get 2–3 backlinks pointing to each pillar (HARO, podcast appearances, partner content). Refresh both pillar pages with updated dateModified. Submit updated sitemap. Check Perplexity and ChatGPT Browse for first citations.</div>
+        </div>
+      </div>
+
+      <div class="tl-item" id="tl4">
+        <div class="tl-week">Ongoing</div>
+        <div class="tl-track"><div class="tl-dot"></div></div>
+        <div class="tl-content" onclick="toggleTL('tl4')">
+          <div class="tl-title">Compounding cadence</div>
+          <div class="tl-desc">One new spoke per week. One cluster refresh per month (update stats, add new sections). New cluster every 6 weeks. Monthly citation audit: ask 5 LLMs your core category questions and track whether your brand appears.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="section-label" style="margin-top:32px">Measuring it</div>
+    <table class="data-table">
+      <thead><tr><th>Signal</th><th>How to measure</th><th>Frequency</th></tr></thead>
+      <tbody>
+        <tr><td>LLM citation rate</td><td>Manually query 5 LLMs with 10 target questions, track brand appearances</td><td>Monthly</td></tr>
+        <tr><td>Perplexity traffic</td><td>GA4 referral source: perplexity.ai</td><td>Weekly</td></tr>
+        <tr><td>ChatGPT Browse traffic</td><td>GA4 referral source: chat.openai.com</td><td>Weekly</td></tr>
+        <tr><td>Topical coverage %</td><td>Count published nodes vs total planned nodes per cluster</td><td>Weekly</td></tr>
+        <tr><td>External citations</td><td>Ahrefs/Semrush referring domains to pillar pages</td><td>Monthly</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card accent-card" style="margin-top:20px">
+      <div class="card-label">The compounding effect</div>
+      <div class="card-body" style="color:var(--accent)">Once 3+ clusters are fully built, LLMs cite your domain on queries you don't have a specific page for. The model is extrapolating from your coverage density. That's the 845% traffic moment — not one viral post, but systematic coverage reaching a tipping point.</div>
+    </div>
+  `
+}
+
+];
+
+let currentStep = 0;
+let completedSteps = new Set();
+
+function render() {
+  const step = steps[currentStep];
+  const container = document.getElementById('stepContainer');
+  container.innerHTML = `
+    <div class="step-eyebrow">${step.eyebrow}</div>
+    <h1 class="step-heading">${step.heading}</h1>
+    <p class="step-sub">${step.sub}</p>
+    <hr class="divider">
+    ${step.render()}
+    <div class="step-nav">
+      <button class="btn" onclick="prev()" ${currentStep === 0 ? 'disabled' : ''}>← Previous</button>
+      <span class="step-counter">${currentStep + 1} / ${steps.length}</span>
+      ${currentStep < steps.length - 1
+        ? `<button class="btn primary" onclick="next()">Next step →</button>`
+        : `<button class="btn primary" onclick="finish()">Complete playbook ✓</button>`
+      }
+    </div>
+  `;
+  updateNav();
+  updateProgress();
+  document.getElementById('mainArea').scrollTo(0, 0);
+}
+
+function next() {
+  completedSteps.add(currentStep);
+  if (currentStep < steps.length - 1) { currentStep++; render(); }
+}
+
+function prev() {
+  if (currentStep > 0) { currentStep--; render(); }
+}
+
+function goTo(i) {
+  currentStep = i;
+  render();
+}
+
+function finish() {
+  completedSteps.add(currentStep);
+  updateNav();
+  updateProgress();
+  const btn = document.querySelector('.btn.primary');
+  if (btn) { btn.textContent = '✓ Playbook complete'; btn.style.background = 'var(--teal)'; btn.style.borderColor = 'var(--teal)'; }
+}
+
+function updateNav() {
+  document.querySelectorAll('.nav-item').forEach((el, i) => {
+    el.classList.toggle('active', i === currentStep);
+    el.classList.toggle('done', completedSteps.has(i) && i !== currentStep);
+    const num = el.querySelector('.nav-num');
+    if (completedSteps.has(i) && i !== currentStep) {
+      num.innerHTML = `<svg width="8" height="7" viewBox="0 0 8 7"><path d="M1 3.5l2 2 4-4.5" stroke="#0c0c0c" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`;
+    } else if (!el.classList.contains('done')) {
+      num.textContent = i + 1;
+    }
+  });
+}
+
+function updateProgress() {
+  const pct = Math.round((completedSteps.size / steps.length) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${completedSteps.size} of ${steps.length} complete`;
+}
+
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+}
+
+function toggleTL(id) {
+  document.getElementById(id).classList.toggle('done');
+}
+
+render();
+</script>
+</body>
+</html>

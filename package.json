@@ -1,0 +1,18 @@
+{
+  "name": "llm-seo-playbook",
+  "version": "1.0.0",
+  "description": "Multi-vertical LLM SEO playbook generator — builds vertical-specific HTML from a single template",
+  "main": "build.js",
+  "scripts": {
+    "build": "node build.js",
+    "build:hair-salons": "node build.js hair-salons",
+    "build:plumbers": "node build.js plumbers",
+    "build:electricians": "node build.js electricians",
+    "build:car-detailers": "node build.js car-detailers",
+    "build:window-tinters": "node build.js window-tinters",
+    "list": "node build.js --list"
+  },
+  "keywords": ["seo", "llm-seo", "ai-search", "lead-magnet"],
+  "author": "Andrew Devine",
+  "license": "MIT"
+}

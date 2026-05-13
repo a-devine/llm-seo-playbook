@@ -1,0 +1,44 @@
+{
+  "_extends": "base.json",
+
+  "PAGE_TITLE": "LLM SEO Playbook for Electricians — Rank in AI Search",
+  "META_DESCRIPTION": "The complete LLM SEO playbook for electrical contractors. Get your business cited in ChatGPT when homeowners search for electricians.",
+  "META_KEYWORDS": "electrician SEO, LLM SEO electrician, AI search electrician, local SEO electrical contractor",
+  "OG_TITLE": "LLM SEO Playbook for Electricians",
+  "OG_DESCRIPTION": "7-step system to get your electrical business cited inside ChatGPT, Perplexity, and Google AI. Win local before your competitors figure it out.",
+  "OG_IMAGE_URL": "https://yourdomain.com/og/electricians.png",
+  "CANONICAL_URL": "https://yourdomain.com/playbook/electricians",
+  "SITE_NAME": "LLM SEO Playbook",
+
+  "SIDEBAR_EYEBROW": "Electrician SEO",
+  "SIDEBAR_TITLE": "Get Found in AI Search",
+
+  "VERTICAL_NAME": "electrical business",
+
+  "COLOR_BG": "#0c0a06",
+  "COLOR_SURFACE": "#161208",
+  "COLOR_SURFACE2": "#1e1a0c",
+  "COLOR_BORDER": "#2e2810",
+  "COLOR_BORDER_BRIGHT": "#3c3418",
+  "COLOR_TEXT": "#f0ece0",
+  "COLOR_TEXT_MUTED": "#80786a",
+  "COLOR_TEXT_DIM": "#4a4438",
+  "COLOR_ACCENT": "#f8c020",
+  "COLOR_ACCENT_DIM": "#c09010",
+  "COLOR_ACCENT_BG": "rgba(248,192,32,0.08)",
+
+  "STAT_1_NUM": "82%",
+  "STAT_1_LABEL": "Research before calling",
+  "STAT_2_NUM": "90d",
+  "STAT_2_LABEL": "To first AI citations",
+  "STAT_3_NUM": "0%",
+  "STAT_3_LABEL": "Of competitors doing this",
+
+  "ENTITY_TARGET_CUSTOMER": "homeowners and contractors needing electrical work",
+  "ENTITY_CUSTOMER_EXAMPLE": "\"homeowners in [city] needing panel upgrades\" or \"contractors needing licensed electrical subcontractors\"",
+
+  "QUERY_UNAWARE": "\"why do my circuit breakers keep tripping\"",
+  "QUERY_PROBLEM": "\"what is an electrical panel upgrade\"",
+  "QUERY_SOLUTION": "\"best electricians in [city] for panel replacement\"",
+  "QUERY_BRANDED": "\"[Company name] electrical services\""
+}

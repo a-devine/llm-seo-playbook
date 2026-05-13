@@ -1,0 +1,44 @@
+{
+  "_extends": "base.json",
+
+  "PAGE_TITLE": "LLM SEO Playbook for Plumbers — Rank in AI Search",
+  "META_DESCRIPTION": "The complete LLM SEO playbook for plumbing companies. Get your business cited in ChatGPT and Perplexity when homeowners search for plumbers.",
+  "META_KEYWORDS": "plumber SEO, LLM SEO plumbing, AI search plumber, ChatGPT plumber ranking, local SEO plumbing company",
+  "OG_TITLE": "LLM SEO Playbook for Plumbers",
+  "OG_DESCRIPTION": "7-step system to get your plumbing company cited inside ChatGPT, Perplexity, and Google AI when homeowners need a plumber.",
+  "OG_IMAGE_URL": "https://yourdomain.com/og/plumbers.png",
+  "CANONICAL_URL": "https://yourdomain.com/playbook/plumbers",
+  "SITE_NAME": "LLM SEO Playbook",
+
+  "SIDEBAR_EYEBROW": "Plumber SEO",
+  "SIDEBAR_TITLE": "Get Found in AI Search",
+
+  "VERTICAL_NAME": "plumbing business",
+
+  "COLOR_BG": "#090c10",
+  "COLOR_SURFACE": "#111620",
+  "COLOR_SURFACE2": "#181e2a",
+  "COLOR_BORDER": "#232d3d",
+  "COLOR_BORDER_BRIGHT": "#2e3d52",
+  "COLOR_TEXT": "#e0e8f0",
+  "COLOR_TEXT_MUTED": "#6a7888",
+  "COLOR_TEXT_DIM": "#3d4d5e",
+  "COLOR_ACCENT": "#40a0f0",
+  "COLOR_ACCENT_DIM": "#2070b8",
+  "COLOR_ACCENT_BG": "rgba(64,160,240,0.08)",
+
+  "STAT_1_NUM": "68%",
+  "STAT_1_LABEL": "Search before calling",
+  "STAT_2_NUM": "90d",
+  "STAT_2_LABEL": "To first AI citations",
+  "STAT_3_NUM": "24/7",
+  "STAT_3_LABEL": "AI surfaces your brand",
+
+  "ENTITY_TARGET_CUSTOMER": "homeowners with plumbing problems",
+  "ENTITY_CUSTOMER_EXAMPLE": "\"homeowners in [city] dealing with a burst pipe\" or \"landlords needing emergency plumbing\"",
+
+  "QUERY_UNAWARE": "\"why is my water pressure low\"",
+  "QUERY_PROBLEM": "\"what causes a water heater to stop working\"",
+  "QUERY_SOLUTION": "\"best plumbers in [city] for water heater replacement\"",
+  "QUERY_BRANDED": "\"[Company name] emergency plumbing\""
+}

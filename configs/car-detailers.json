@@ -1,0 +1,44 @@
+{
+  "_extends": "base.json",
+
+  "PAGE_TITLE": "LLM SEO Playbook for Car Detailers — Rank in AI Search",
+  "META_DESCRIPTION": "The complete LLM SEO playbook for auto detailing businesses. Get cited in ChatGPT and Perplexity before competitors steal your bookings.",
+  "META_KEYWORDS": "car detailing SEO, LLM SEO auto detailing, AI search detailer, ChatGPT detailing ranking, local SEO car detailing",
+  "OG_TITLE": "LLM SEO Playbook for Car Detailers",
+  "OG_DESCRIPTION": "7-step system to get your detailing business cited inside ChatGPT, Perplexity, and Google AI. More bookings, no ad spend.",
+  "OG_IMAGE_URL": "https://yourdomain.com/og/car-detailers.png",
+  "CANONICAL_URL": "https://yourdomain.com/playbook/car-detailers",
+  "SITE_NAME": "LLM SEO Playbook",
+
+  "SIDEBAR_EYEBROW": "Detailing SEO",
+  "SIDEBAR_TITLE": "Get Found in AI Search",
+
+  "VERTICAL_NAME": "detailing business",
+
+  "COLOR_BG": "#0c0c09",
+  "COLOR_SURFACE": "#161610",
+  "COLOR_SURFACE2": "#1e1e16",
+  "COLOR_BORDER": "#2e2e20",
+  "COLOR_BORDER_BRIGHT": "#3e3e2c",
+  "COLOR_TEXT": "#f0ede0",
+  "COLOR_TEXT_MUTED": "#80786a",
+  "COLOR_TEXT_DIM": "#4a4438",
+  "COLOR_ACCENT": "#f0c040",
+  "COLOR_ACCENT_DIM": "#b08820",
+  "COLOR_ACCENT_BG": "rgba(240,192,64,0.08)",
+
+  "STAT_1_NUM": "3x",
+  "STAT_1_LABEL": "More AI search queries YoY",
+  "STAT_2_NUM": "90d",
+  "STAT_2_LABEL": "To first AI citations",
+  "STAT_3_NUM": "$0",
+  "STAT_3_LABEL": "In paid ads needed",
+
+  "ENTITY_TARGET_CUSTOMER": "car owners who care about their vehicle's appearance",
+  "ENTITY_CUSTOMER_EXAMPLE": "\"car enthusiasts in [city]\" or \"new car owners wanting paint protection\"",
+
+  "QUERY_UNAWARE": "\"why does my car paint look dull after washing\"",
+  "QUERY_PROBLEM": "\"what is ceramic coating vs wax\"",
+  "QUERY_SOLUTION": "\"best mobile detailers in [city] for ceramic coating\"",
+  "QUERY_BRANDED": "\"[Business name] detailing packages\""
+}

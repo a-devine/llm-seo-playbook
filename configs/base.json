@@ -1,0 +1,46 @@
+{
+  "_comment": "Base config — generic version. All other configs extend this.",
+
+  "PAGE_TITLE": "LLM SEO Playbook — The Full 7-Step System",
+  "META_DESCRIPTION": "The complete step-by-step playbook for ranking your brand inside ChatGPT, Perplexity, and Claude. Entity audit, internal linking, topical authority, and a 90-day execution plan.",
+  "META_KEYWORDS": "LLM SEO, AI search optimization, ChatGPT ranking, Perplexity SEO, brand citations, topical authority",
+  "OG_TITLE": "LLM SEO Playbook — Rank Inside ChatGPT & AI Search",
+  "OG_DESCRIPTION": "7-step interactive playbook: how to get your brand cited inside ChatGPT, Perplexity, and Claude. No paid ads. No content spam. Just the actual system.",
+  "OG_IMAGE_URL": "https://yourdomain.com/og/base.png",
+  "CANONICAL_URL": "https://yourdomain.com/playbook",
+  "SITE_NAME": "LLM SEO Playbook",
+  "AUTHOR_NAME": "Your Name",
+  "TWITTER_HANDLE": "@yourhandle",
+
+  "SIDEBAR_EYEBROW": "LLM SEO",
+  "SIDEBAR_TITLE": "The Full Playbook",
+
+  "VERTICAL_NAME": "brand",
+
+  "COLOR_BG": "#0c0c0c",
+  "COLOR_SURFACE": "#141414",
+  "COLOR_SURFACE2": "#1c1c1c",
+  "COLOR_BORDER": "#2a2a2a",
+  "COLOR_BORDER_BRIGHT": "#3a3a3a",
+  "COLOR_TEXT": "#e8e4dc",
+  "COLOR_TEXT_MUTED": "#7a7570",
+  "COLOR_TEXT_DIM": "#4a4642",
+  "COLOR_ACCENT": "#c8f060",
+  "COLOR_ACCENT_DIM": "#8aaa30",
+  "COLOR_ACCENT_BG": "rgba(200,240,96,0.08)",
+
+  "STAT_1_NUM": "2",
+  "STAT_1_LABEL": "Citation modes",
+  "STAT_2_NUM": "90d",
+  "STAT_2_LABEL": "To see RAG results",
+  "STAT_3_NUM": "∞",
+  "STAT_3_LABEL": "Weight compounding",
+
+  "ENTITY_TARGET_CUSTOMER": "[target customer]",
+  "ENTITY_CUSTOMER_EXAMPLE": "\"mid-market SaaS companies\" or \"independent restaurant owners\"",
+
+  "QUERY_UNAWARE": "\"why is my churn rate high\"",
+  "QUERY_PROBLEM": "\"what is retention software\"",
+  "QUERY_SOLUTION": "\"best retention tools 2024\"",
+  "QUERY_BRANDED": "\"[Brand] pricing\""
+}

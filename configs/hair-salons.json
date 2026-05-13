@@ -1,0 +1,44 @@
+{
+  "_extends": "base.json",
+
+  "PAGE_TITLE": "LLM SEO Playbook for Hair Salons — Get Found in ChatGPT",
+  "META_DESCRIPTION": "The complete LLM SEO playbook built specifically for hair salons and stylists. Rank in ChatGPT and AI search before your competitors do.",
+  "META_KEYWORDS": "hair salon SEO, LLM SEO hair salon, AI search hair salon, ChatGPT hair salon ranking, local SEO hair salon",
+  "OG_TITLE": "LLM SEO Playbook for Hair Salons",
+  "OG_DESCRIPTION": "7-step system to get your hair salon cited inside ChatGPT, Perplexity, and Google AI. Built for salon owners and stylists.",
+  "OG_IMAGE_URL": "https://yourdomain.com/og/hair-salons.png",
+  "CANONICAL_URL": "https://yourdomain.com/playbook/hair-salons",
+  "SITE_NAME": "LLM SEO Playbook",
+
+  "SIDEBAR_EYEBROW": "Hair Salon SEO",
+  "SIDEBAR_TITLE": "Get Found in AI Search",
+
+  "VERTICAL_NAME": "hair salon",
+
+  "COLOR_BG": "#0d0a0e",
+  "COLOR_SURFACE": "#16121a",
+  "COLOR_SURFACE2": "#1e1824",
+  "COLOR_BORDER": "#2e2535",
+  "COLOR_BORDER_BRIGHT": "#3d3248",
+  "COLOR_TEXT": "#ede8f0",
+  "COLOR_TEXT_MUTED": "#7d7085",
+  "COLOR_TEXT_DIM": "#4a4255",
+  "COLOR_ACCENT": "#d080f0",
+  "COLOR_ACCENT_DIM": "#9050b0",
+  "COLOR_ACCENT_BG": "rgba(208,128,240,0.08)",
+
+  "STAT_1_NUM": "73%",
+  "STAT_1_LABEL": "of clients Google stylists",
+  "STAT_2_NUM": "90d",
+  "STAT_2_LABEL": "To first AI citations",
+  "STAT_3_NUM": "∞",
+  "STAT_3_LABEL": "Compounding bookings",
+
+  "ENTITY_TARGET_CUSTOMER": "local clients looking for a stylist",
+  "ENTITY_CUSTOMER_EXAMPLE": "\"women in [city] looking for balayage\" or \"clients wanting a haircut near [neighborhood]\"",
+
+  "QUERY_UNAWARE": "\"why does my hair feel so dry after coloring\"",
+  "QUERY_PROBLEM": "\"what is a balayage vs highlights\"",
+  "QUERY_SOLUTION": "\"best hair salons for balayage near me\"",
+  "QUERY_BRANDED": "\"[Salon name] pricing\""
+}
