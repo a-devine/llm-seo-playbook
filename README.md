@@ -108,4 +108,4 @@ cd dist/hair-salons && vercel --prod
 
 ## License
 
-MIT — use it, fork it, sell it.
+MIT 
