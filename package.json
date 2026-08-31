@@ -9,7 +9,7 @@
     "build:plumbers": "node build.js plumbers",
     "build:electricians": "node build.js electricians",
     "build:car-detailers": "node build.js car-detailers",
-    "build:window-tinters": "node build.js window-tinters",
+    "build:med-spas": "node build.js med-spas",
     "list": "node build.js --list"
   },
   "keywords": ["seo", "llm-seo", "ai-search", "lead-magnet"],

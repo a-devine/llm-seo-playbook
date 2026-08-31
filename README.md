@@ -12,7 +12,7 @@ configs/
   plumbers.json        ← overrides for plumbing vertical
   electricians.json
   car-detailers.json
-  window-tinters.json
+  med-spas.json
 build.js               ← generates dist/[vertical]/index.html for each config
 dist/                  ← generated output, deploy these
 ```

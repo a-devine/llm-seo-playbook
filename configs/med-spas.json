@@ -1,0 +1,46 @@
+{
+  "_comment": "Med spa vertical. Authored by an operator who co-founded and ran one — the highest-credibility vertical in this set. Intro stats are mechanism-based on purpose; see README note on invented statistics.",
+
+  "_extends": "base.json",
+
+  "PAGE_TITLE": "LLM SEO Playbook for Med Spas — Get Found in ChatGPT",
+  "META_DESCRIPTION": "The complete LLM SEO playbook built for med spas and aesthetic practices. Get cited in ChatGPT, Perplexity, and Google AI when patients ask who to trust with their face.",
+  "META_KEYWORDS": "med spa SEO, medspa LLM SEO, AI search med spa, ChatGPT med spa ranking, aesthetic practice marketing, injectables SEO",
+  "OG_TITLE": "LLM SEO Playbook for Med Spas",
+  "OG_DESCRIPTION": "7-step system to get your med spa cited inside ChatGPT, Perplexity, and Google AI. Written by a former med spa co-founder.",
+  "OG_IMAGE_URL": "https://yourdomain.com/og/med-spas.png",
+  "CANONICAL_URL": "https://yourdomain.com/playbook/med-spas",
+  "SITE_NAME": "LLM SEO Playbook",
+
+  "SIDEBAR_EYEBROW": "Med Spa SEO",
+  "SIDEBAR_TITLE": "Get Found in AI Search",
+
+  "VERTICAL_NAME": "med spa",
+
+  "COLOR_BG": "#0b0a09",
+  "COLOR_SURFACE": "#151310",
+  "COLOR_SURFACE2": "#1e1b17",
+  "COLOR_BORDER": "#2d2822",
+  "COLOR_BORDER_BRIGHT": "#3d372e",
+  "COLOR_TEXT": "#f0ece4",
+  "COLOR_TEXT_MUTED": "#847c6e",
+  "COLOR_TEXT_DIM": "#4f4941",
+  "COLOR_ACCENT": "#c9a961",
+  "COLOR_ACCENT_DIM": "#8a7238",
+  "COLOR_ACCENT_BG": "rgba(201,169,97,0.08)",
+
+  "STAT_1_NUM": "2",
+  "STAT_1_LABEL": "Ways AI cites you",
+  "STAT_2_NUM": "90d",
+  "STAT_2_LABEL": "To first AI citations",
+  "STAT_3_NUM": "∞",
+  "STAT_3_LABEL": "Compounding authority",
+
+  "ENTITY_TARGET_CUSTOMER": "patients researching aesthetic treatments before they ever call",
+  "ENTITY_CUSTOMER_EXAMPLE": "\"women in [city] considering their first injectables\" or \"patients near [neighborhood] researching medical weight loss\"",
+
+  "QUERY_UNAWARE": "\"why do I look tired even when I've slept\"",
+  "QUERY_PROBLEM": "\"what's the difference between Botox and filler\"",
+  "QUERY_SOLUTION": "\"best med spa in [city] for injectables\"",
+  "QUERY_BRANDED": "\"[Med spa name] membership pricing\""
+}
